@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZPOT Desktop UI</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+    <header>
+        <div class="header-left">
+            <div class="logo-wrapper">
+                <a href="/"><img src="{{ url_for('static', filename='images/index/LOGO ZPOT.png') }}" alt="ZPOT Logo" class="logo-img"></a>
+            </div>
+        </div>
+
+        <nav>
+            <a href="/">Home</a>
+            <a href="#">Explore</a>
+            <a href="#">Notifications</a>
+            <a href="#" onclick="openContactModal(event)">Contact Us</a>
+        </nav>
+
+        <div class="header-right">
+            <a href="#" class="user-icon-link">
+                <i class="fas fa-user-circle"></i>
+            </a>
+
+            <div class="menu-btn" onclick="toggleSettings(event)">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <div id="settingsDropdown" class="settings-popup">
+                <div class="settings-header">
+                    <i class="fas fa-times-circle close-settings" onclick="toggleSettings(event)"></i>
+                    <span>Settings & Supports</span>
+                </div>
+                <ul class="settings-list">
+                    <li><a href="#" onclick="openAccountPopup(event)">Account</a></li>
+                    <li><a href="#">Preferences</a></li>
+                    <li><a href="#">Notifications</a></li>
+                    <li><a href="#">Locations</a></li>
+                    <li><a href="#">Security</a></li>
+                    <li><a href="#">Support</a></li>
+                </ul>
+                <div class="logout-link">
+                    <a href="#">Logout</a>
+                </div>
+            </div>
+
+            <div id="accountPopup" class="settings-popup" style="display: none;">
+                <div class="settings-header account-header-style">
+                    <i class="fas fa-times-circle close-settings" onclick="closeAccountPopup()"></i>
+                    <span style="flex: 1; text-align: center;">Account</span>
+                </div>
+                <ul class="settings-list">
+                    <li><a href="#">Your Saved Spot</a></li>
+                    <li><a href="#">Your Reviews</a></li>
+                    <li><a href="#">Private Account</a></li>
+                    <li><a href="#">Interactions</a></li>
+                </ul>
+            </div>
+        </div>
+    </header>
+
+    <section class="hero-tagline-section">
+        <div class="hero" style="background: url('{{ url_for('static', filename='images/index/headlinezpot.jpg') }}') no-repeat center center/cover;">
+            <div class="hero-overlay"></div>
+            <div class="hero-content">
+                <h1 class="hero-title">Hello, Zpotter!</h1>
+                <h2 class="hero-subtitle">Welcome to ZPot: Zero-Bored Picks of Taste.</h2>
+                <p class="hero-desc">Discover your next favorite place or brand, and share your unique finds with the community.<br>What's catching your eye today?</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="container">
+        
+        <section class="intro-section">
+            <div class="intro-grid">
+                <div class="intro-item">
+                    <h3>Not sure what to try next?</h3>
+                    <p>No worries. Tell us the vibes you're into, whether it's cool spots, local brands, or the fashion you're currently obsessed with, and ZPOT will serve recommendations that match your style.</p>
+                </div>
+                <div class="intro-item">
+                    <h3>Wondering what everyone else is into?</h3>
+                    <p>Check out what your friends are exploring: new cafes, trending fits, must-try products, or even the ones they totally didn't vibe with. You might find your next favorite.</p>
+                </div>
+            </div>
+        </section>
+
+       <section class="section-padding">
+            <div class="section-title">WHAT CAN YOU DO ON ZPOT?</div>
+            <div class="feature-grid">
+                <div class="feature-box">
+                    <div class="feature-icon"><i class="fas fa-eye"></i></div>
+                    <div class="feature-text">
+                        <h3>Explore and Save Every Spot You Try</h3>
+                        <p>Make ZPOT your place to keep track of everywhere you’ve checked out, from hidden gems to spots that were “fun once but never again.”</p>
+                    </div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon"><i class="fas fa-star"></i></div>
+                    <div class="feature-text">
+                        <h3>Rate the vibes, not just the place</h3>
+                        <p>It’s more than numbers. Rate the vibe, how worth it it felt, or simply answer the classic “would I come back?”</p>
+                    </div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon"><i class="fas fa-heart"></i></div>
+                    <div class="feature-text">
+                        <h3>Hype the Stuff You Actually Like</h3>
+                        <p>Found a brand, café, or outfit that hits just right? Give it some love so it shows up in your personal highlights.</p>
+                    </div>
+                </div>
+                <div class="feature-box">
+                    <div class="feature-icon"><i class="fas fa-pen"></i></div>
+                    <div class="feature-text">
+                        <h3>Drop Reviews That Sound Like You</h3>
+                        <p>Write reviews your way. Long, short, sarcastic, aesthetic, brutally honest — anything goes. Your friends can follow your taste too.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mt-40">
+            <section class="section-padding">
+                <section class="section-padding">
+                    <section class="section-padding">
+                        <div class="section-title-row">
+                            <h3>Popular Reviews This Week</h3>
+                        </div>
+
+                        <div class="scroll-wrapper-relative">
+                            <button class="nav-arrow left-arrow" onclick="scrollHorizontal(this, 'left')"><i class="fas fa-chevron-left"></i></button>
+
+                            <div class="reviews-grid scroll-container">
+                                <div class="review-column">
+                                    <div class="review-card">
+                                        <div class="review-text-content">
+                                            <h3>Scarlett's House, Blok M</h3>
+                                            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                            <p>I had a great experience at Scarlett's House Blok M! The place itself is very nice...</p>
+                                        </div>
+                                        <img src="{{ url_for('static', filename='images/index/scarleeeet.webp') }}" class="review-img" alt="Img">
+                                    </div>
+                                    <div class="review-card">
+                                        <div class="review-text-content">
+                                            <h3>Dream Dates, Senopati</h3>
+                                            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                            <p>All the meals were very delicious. Price-wise, it's also quite affordable.</p>
+                                        </div>
+                                        <img src="{{ url_for('static', filename='images/index/DreamDates_Photo.png') }}" class="review-img" alt="Img">
+                                    </div>
+                                </div>
+
+                                <div class="review-column">
+                                    <div class="review-card">
+                                        <div class="review-text-content">
+                                            <h3>BSD Xtreme Park</h3>
+                                            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                            <p>Tempat bagus untuk membawa anak latihan fisik...</p>
+                                        </div>
+                                        <img src="{{ url_for('static', filename='images/index/bsd xtreme park.jpg') }}" class="review-img" alt="Img">
+                                    </div>
+                                    <div class="review-card">
+                                        <div class="review-text-content">
+                                            <h3>Urban Forest Cipete</h3>
+                                            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                            <p>Been so curious with this park and decided to visit after work...</p>
+                                        </div>
+                                        <img src="{{ url_for('static', filename='images/index/urban forest.jpeg') }}" class="review-img" alt="Img">
+                                    </div>
+                                </div>
+
+                                <div class="review-column">
+                                    <div class="review-card">
+                                        <div class="review-text-content">
+                                            <h3>Sentosa, Senayan</h3>
+                                            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                            <p>The food is delicious and well-prepared...</p>
+                                        </div>
+                                        <img src="{{ url_for('static', filename='images/index/Sentosa-Senayan.webp') }}" class="review-img" alt="Img">
+                                    </div>
+                                    <div class="review-card">
+                                        <div class="review-text-content">
+                                            <h3>Bakoel Koffie, Cikini</h3>
+                                            <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                            <p>Tempat ngopi favorit di daerah Cikini...</p>
+                                        </div>
+                                        <img src="{{ url_for('static', filename='images/index/bakoelkoffie.webp') }}" class="review-img" alt="Img">
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button class="nav-arrow right-arrow" onclick="scrollHorizontal(this, 'right')"><i class="fas fa-chevron-right"></i></button>
+                        </div>
+                    </section>
+                </section>
+
+                <section class="mt-40">
+                    <section class="section-padding">
+                        <section class="section-padding">
+                            <div class="section-title-row">
+                                <h3>Most Visit Place This Week</h3>
+                            </div>
+
+                            <div class="scroll-wrapper-relative">
+                                <button class="nav-arrow left-arrow" onclick="scrollHorizontal(this, 'left')"><i class="fas fa-chevron-left"></i></button>
+                                <div class="places-grid scroll-container">
+                                    <div class="mv-place-card" onclick="openPlaceModal()">
+                                        <img src="{{ url_for('static', filename='images/index/kopitagram kuningan.jpg') }}" class="mv-place-img" alt="Kopitagram">
+                                        <div class="mv-place-name">Kopitagram Centang Biru, Kuningan</div>
+                                    </div>
+                                    <div class="mv-place-card" onclick="openPlaceModal()">
+                                        <img src="{{ url_for('static', filename='images/index/superpark pim.jpg') }}" class="mv-place-img" alt="Superpark">
+                                        <div class="mv-place-name">Superpark, Pondok Indah Mall</div>
+                                    </div>
+                                    <div class="mv-place-card" onclick="openPlaceModal()">
+                                        <img src="{{ url_for('static', filename='images/index/maiku cafe.jpg') }}" class="mv-place-img" alt="Maiku Cafe">
+                                        <div class="mv-place-name">Maiku Cafe, Blok M</div>
+                                    </div>
+                                    <div class="mv-place-card" onclick="openPlaceModal()">
+                                        <img src="{{ url_for('static', filename='images/index/tanatap.jpg') }}" class="mv-place-img" alt="Tanatap">
+                                        <div class="mv-place-name">Tanatap Coffee, Ampera</div>
+                                    </div>
+                                </div>
+                                <button class="nav-arrow right-arrow" onclick="scrollHorizontal(this, 'right')"><i class="fas fa-chevron-right"></i></button>
+                            </div>
+                        </section>
+
+                        <section class="section-padding" style="margin-bottom: 40px;">
+                            <div class="section-title-row">
+                                <h3>Recent News</h3>
+                            </div>
+                            <div class="marquee-wrapper">
+                                <div class="news-track" id="newsTrack">
+                                    <div class="news-item">
+                                        <a href="#" class="news-link">
+                                            <img src="{{ url_for('static', filename='images/index/news sustainable.jpeg') }}" class="news-img" alt="News 1">
+                                            <div class="news-text">
+                                                <h4>The Rise of Sustainable Fashion</h4>
+                                                <p>Sustainable style makin meningkat.</p>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="news-item">
+                                        <a href="#" class="news-link">
+                                            <img src="{{ url_for('static', filename='images/index/news keeps growing.webp') }}" class="news-img" alt="News 2">
+                                            <div class="news-text">
+                                                <h4>Indonesia Fashion Industry</h4>
+                                                <p>Industri fashion terus tumbuh.</p>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="news-item">
+                                        <a href="#" class="news-link">
+                                            <img src="{{ url_for('static', filename='images/index/news ekspor.webp') }}" class="news-img" alt="News 3">
+                                            <div class="news-text">
+                                                <h4>Indonesia Goes Global</h4>
+                                                <p>Modest fashion bersinar di global.</p>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="news-item">
+                                        <a href="#" class="news-link">
+                                            <img src="{{ url_for('static', filename='images/index/news IFES.webp') }}" class="news-img" alt="News 4">
+                                            <div class="news-text">
+                                                <h4>Ecosystem Summit 2025</h4>
+                                                <p>IDFES 2025 dorong inovasi.</p>
+                                            </div>
+                                        </a>
+                                    </div>
+                                    <div class="news-item">
+                                        <a href="#" class="news-link">
+                                            <img src="{{ url_for('static', filename='images/index/Rectangle 140.png') }}" class="news-img" alt="News 5">
+                                            <div class="news-text">
+                                                <h4>Jakarta X Beauty 2025</h4>
+                                                <p>Brand lokal makin diminati.</p>
+                                            </div>
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </section>
+
+    </div>
+    
+    <footer>
+        <div class="footer-container">
+            <img src="{{ url_for('static', filename='images/index/logo-z.png') }}" alt="Logo" class="footer-img">
+            <p class="copyright-text">
+                &copy; 2025 Zero-Bored Picks of Taste, Inc. All Rights Reserved.
+            </p>
+        </div>
+    </footer>
+
+    <a href="#" class="floating-upload-btn"><i class="fas fa-plus"></i></a>
+
+    <div id="authModal" class="auth-overlay" style="display: none;">
+        <div class="auth-card">
+            <div class="auth-left">
+                <img src="{{ url_for('static', filename='images/index/LOGO ZPOT.png') }}" alt="Zpot Art" class="auth-art-img">
+            </div>
+            <div class="auth-right">
+                <div id="authWelcome" class="auth-content">
+                    <h1>Welcome back,</h1>
+                    <p style="margin-bottom: 20px;">Your world of places, fashion, and lifestyle is waiting!</p>
+                    <div class="auth-form-scroll" style="overflow: hidden;">
+                        <form onsubmit="event.preventDefault(); alert('Login Berhasil (Demo)!'); document.getElementById('authModal').style.display='none'; document.body.style.overflow='auto';">
+                            <label>username</label>
+                            <input type="text" class="auth-input" required>
+                            <label>password</label>
+                            <input type="password" class="auth-input" required>
+                            <div class="checkbox-row" style="justify-content: space-between;">
+                                <div style="display:flex; gap:5px; align-items:center;">
+                                    <input type="checkbox" id="remember">
+                                    <label for="remember" style="margin:0; font-weight:normal;">remember me</label>
+                                </div>
+                                <a href="#" style="font-size: 12px; font-weight:700; color:#4A3B2A;">forgot password?</a>
+                            </div>
+                            <button type="submit" class="auth-btn btn-light" style="margin-top: 20px;">sign in</button>
+                        </form>
+                        <div style="text-align: center; margin-top: 10px; font-size: 12px;">
+                            Don't have an account? 
+                            <span onclick="showSignUp()" style="cursor:pointer; font-weight:bold; text-decoration:underline;">Sign Up</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="authSignUp" class="auth-content" style="display: none;">
+                    <div class="back-circle" onclick="showWelcome()">
+                        <i class="fas fa-chevron-left"></i>
+                    </div>
+                    <h2 style="margin-top: 10px;">Create your own space</h2>
+                    <p class="sub-text">to explore places, express your style, and follow the vibes that feel like you!</p>
+                    <form onsubmit="event.preventDefault(); alert('Sign Up Berhasil (Demo)!');" class="auth-form-scroll">
+                        <label>full name</label>
+                        <input type="text" class="auth-input" required>
+                        <label>username</label>
+                        <input type="text" class="auth-input" required>
+                        <label>email</label>
+                        <input type="email" class="auth-input" required>
+                        <label>password</label>
+                        <input type="password" class="auth-input" required>
+                        <label>confirm password</label>
+                        <input type="password" class="auth-input" required>
+                        <div class="checkbox-row">
+                            <input type="checkbox" id="signup-terms" required>
+                            <label for="signup-terms" style="margin:0; font-size: 12px; font-weight: normal;">i agree to the terms & conditions</label>
+                        </div>
+                        <button type="submit" class="auth-btn btn-dark" style="margin-top: 20px;">sign up</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div id="contactModal" class="auth-overlay" style="display: none;">
+        <div class="auth-card contact-card-size">
+            <div class="modal-close-btn" onclick="closeContactModal()" style="color: #5E2C0E; top: 20px; right: 20px;">
+                <i class="fas fa-times"></i>
+            </div>
+            <div class="auth-left contact-left-bg">
+                <img src="{{ url_for('static', filename='images/index/LOGO ZPOT.png') }}" alt="Zpot Art" class="auth-art-img">
+            </div>
+            <div class="auth-right contact-right-bg">
+                <h1 style="font-size: 32px; margin-bottom: 10px;">Contact Us</h1>
+                <p style="margin-bottom: 20px; font-weight: 500;">If you are interested or have any questions, send us a message.</p>
+                <form onsubmit="event.preventDefault(); alert('Pesan Terkirim (Demo)!'); closeContactModal();" class="auth-form-scroll contact-scroll">
+                    <label>email or username</label>
+                    <input type="text" class="auth-input contact-input" required>
+                    <label>phone</label>
+                    <input type="text" class="auth-input contact-input" required>
+                    <label>how can i help?</label>
+                    <textarea class="auth-input contact-input" style="height: 100px; resize: none;" required></textarea>
+                    <div class="checkbox-row">
+                        <input type="checkbox" id="contact-check">
+                        <label for="contact-check" style="margin:0; font-weight:normal;">i'm very interested</label>
+                    </div>
+                    <button type="submit" class="auth-btn btn-dark" style="margin-top: 20px;">send message</button>
+                    <div class="or-divider"><span>or</span></div>
+                    <div class="social-icons-row">
+                        <i class="fab fa-twitter-square"></i>
+                        <i class="fas fa-globe"></i> <i class="fab fa-telegram-plane"></i>
+                        <i class="fab fa-linkedin"></i>
+                        <i class="fab fa-whatsapp-square"></i>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- LOGIC UTAMA ---
+        window.addEventListener('load', function() {
+            // Auto Loop News
+            const newsTrack = document.getElementById('newsTrack');
+            if (newsTrack) {
+                newsTrack.innerHTML += newsTrack.innerHTML;
+            }
+        });
+
+        // Toggle Login / SignUp
+        function showSignUp() {
+            document.getElementById('authWelcome').style.display = 'none';
+            document.getElementById('authSignUp').style.display = 'block';
+        }
+        function showWelcome() {
+            document.getElementById('authSignUp').style.display = 'none';
+            document.getElementById('authWelcome').style.display = 'block';
+        }
+
+        // Scroll Horizontal
+        function scrollHorizontal(btn, direction) {
+            const wrapper = btn.closest('.scroll-wrapper-relative');
+            const container = wrapper.querySelector('.scroll-container');
+            const scrollAmount = 350;
+            if (direction === 'left') {
+                container.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
+            } else {
+                container.scrollBy({ left: scrollAmount, behavior: 'smooth' });
+            }
+        }
+
+        // Settings & Header
+        function toggleSettings(event) {
+            event.stopPropagation();
+            const popup = document.getElementById('settingsDropdown');
+            const accountPopup = document.getElementById('accountPopup');
+            if (accountPopup) accountPopup.style.display = 'none';
+            popup.style.display = (popup.style.display === 'block') ? 'none' : 'block';
+        }
+        function openAccountPopup(event) {
+            event.preventDefault();
+            document.getElementById('settingsDropdown').style.display = 'none';
+            document.getElementById('accountPopup').style.display = 'block';
+        }
+        function closeAccountPopup() {
+            document.getElementById('accountPopup').style.display = 'none';
+            document.getElementById('settingsDropdown').style.display = 'block';
+        }
+
+        // Contact Us Modal
+        function openContactModal(event) {
+            event.preventDefault();
+            document.getElementById('contactModal').style.display = 'flex';
+            document.body.style.overflow = 'hidden';
+        }
+        function closeContactModal() {
+            document.getElementById('contactModal').style.display = 'none';
+            document.body.style.overflow = 'auto';
+        }
+        function openPlaceModal() {
+            console.log("Open Place Modal Clicked");
+        }
+
+        // Global Click Listener (Close Popups)
+        window.addEventListener('click', function(e) {
+            const settingsPopup = document.getElementById('settingsDropdown');
+            const accountPopup = document.getElementById('accountPopup');
+            const contactModal = document.getElementById('contactModal');
+            const btn = document.querySelector('.menu-btn');
+            
+            if (settingsPopup && accountPopup) {
+                if (!settingsPopup.contains(e.target) && !accountPopup.contains(e.target) && !btn.contains(e.target)) {
+                    settingsPopup.style.display = 'none';
+                    accountPopup.style.display = 'none';
+                }
+            }
+            if (e.target === contactModal) {
+                closeContactModal();
+            }
+        });
+    </script>
+</body>
+</html>
